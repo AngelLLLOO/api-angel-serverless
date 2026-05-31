@@ -7,6 +7,8 @@
   "description": "",
   "main": "index.js",
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1057.0",
+    "@aws-sdk/lib-dynamodb": "^3.1057.0",
     "ansi-align": "^3.0.1",
     "ansi-regex": "^6.2.2",
     "ansi-styles": "^6.2.3",

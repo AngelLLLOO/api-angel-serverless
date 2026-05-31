@@ -5,7 +5,19 @@ provider:
   runtime: nodejs18.x
   region: us-east-1
   stage: dev
-  role: arn:aws:iam::694088628673:role/LabRole
+  environment:
+    USERS_TABLE: UsuariosTable-${sls:stage}
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - dynamodb:Query
+            - dynamodb:Scan
+            - dynamodb:GetItem
+            - dynamodb:PutItem
+          Resource:
+            - "arn:aws:dynamodb:${aws:region}:*:table/UsuariosTable-${sls:stage}"
 
 plugins:
   - serverless-offline
@@ -18,7 +30,6 @@ functions:
           path: login
           method: post
           cors: true
-
   usersFunc:
     handler: handler.users
     events:
@@ -26,3 +37,17 @@ functions:
           path: users
           method: get
           cors: true
+
+resources:
+  Resources:
+    UsuariosTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: UsuariosTable-${sls:stage}
+        AttributeDefinitions:
+          - AttributeName: username
+            AttributeType: S
+        KeySchema:
+          - AttributeName: username
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
