@@ -1,0 +1,28 @@
+service: api-angel-serverless
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: dev
+  role: arn:aws:iam::694088628673:role/LabRole
+
+plugins:
+  - serverless-offline
+
+functions:
+  loginFunc:
+    handler: handler.login
+    events:
+      - http:
+          path: login
+          method: post
+          cors: true
+
+  usersFunc:
+    handler: handler.users
+    events:
+      - http:
+          path: users
+          method: get
+          cors: true
