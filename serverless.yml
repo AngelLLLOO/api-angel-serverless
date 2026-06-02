@@ -8,16 +8,7 @@ provider:
   environment:
     USERS_TABLE: UsuariosTable-${sls:stage}
   iam:
-    role:
-      statements:
-        - Effect: Allow
-          Action:
-            - dynamodb:Query
-            - dynamodb:Scan
-            - dynamodb:GetItem
-            - dynamodb:PutItem
-          Resource:
-            - "arn:aws:dynamodb:${aws:region}:*:table/UsuariosTable-${sls:stage}"
+    role: arn:aws:iam::694088628673:role/LabRole
 
 plugins:
   - serverless-offline

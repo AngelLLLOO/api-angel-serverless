@@ -9,7 +9,12 @@
       "runtime": "nodejs18.x",
       "region": "us-east-1",
       "stage": "dev",
-      "role": "arn:aws:iam::694088628673:role/LabRole",
+      "environment": {
+        "USERS_TABLE": "UsuariosTable-dev"
+      },
+      "iam": {
+        "role": "arn:aws:iam::694088628673:role/LabRole"
+      },
       "versionFunctions": true,
       "compiledCloudFormationTemplate": {
         "AWSTemplateFormatVersion": "2010-09-09",
@@ -103,13 +108,18 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/api-angel-serverless/dev/1780212705892-2026-05-31T07:31:45.892Z/api-angel-serverless.zip"
+                "S3Key": "serverless/api-angel-serverless/dev/1780411525011-2026-06-02T14:45:25.011Z/api-angel-serverless.zip"
               },
               "Handler": "handler.login",
               "Runtime": "nodejs18.x",
               "FunctionName": "api-angel-serverless-dev-loginFunc",
               "MemorySize": 1024,
               "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "USERS_TABLE": "UsuariosTable-dev"
+                }
+              },
               "Role": "arn:aws:iam::694088628673:role/LabRole"
             },
             "DependsOn": [
@@ -123,37 +133,42 @@
                 "S3Bucket": {
                   "Ref": "ServerlessDeploymentBucket"
                 },
-                "S3Key": "serverless/api-angel-serverless/dev/1780212705892-2026-05-31T07:31:45.892Z/api-angel-serverless.zip"
+                "S3Key": "serverless/api-angel-serverless/dev/1780411525011-2026-06-02T14:45:25.011Z/api-angel-serverless.zip"
               },
               "Handler": "handler.users",
               "Runtime": "nodejs18.x",
               "FunctionName": "api-angel-serverless-dev-usersFunc",
               "MemorySize": 1024,
               "Timeout": 6,
+              "Environment": {
+                "Variables": {
+                  "USERS_TABLE": "UsuariosTable-dev"
+                }
+              },
               "Role": "arn:aws:iam::694088628673:role/LabRole"
             },
             "DependsOn": [
               "UsersFuncLogGroup"
             ]
           },
-          "LoginFuncLambdaVersion3ijUPr8mMjxCW5LG7lqiowvQqWztbpchcxOCWn1E": {
+          "LoginFuncLambdaVersioneJOOrtAjTDy7GkNyLZ1WvMJCNSJmc9f9mKj86QWJ8gM": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "LoginFuncLambdaFunction"
               },
-              "CodeSha256": "XseO+LHToSpyB/0n03Zq/v0JBfqSSAuohS0rRCNIYp8="
+              "CodeSha256": "wHn9LHAQp+aDTxKTRg5+slEXS3PEmkf+R+PtcjCyp58="
             }
           },
-          "UsersFuncLambdaVersionBLmAKrIq68MVC6UOYjEGTlwjLN299s4XGKuXgCrXufk": {
+          "UsersFuncLambdaVersiongnxgDhCTL2Al0OSGYSPrEHfVURcaskBQtGLVEOyqjKk": {
             "Type": "AWS::Lambda::Version",
             "DeletionPolicy": "Retain",
             "Properties": {
               "FunctionName": {
                 "Ref": "UsersFuncLambdaFunction"
               },
-              "CodeSha256": "XseO+LHToSpyB/0n03Zq/v0JBfqSSAuohS0rRCNIYp8="
+              "CodeSha256": "wHn9LHAQp+aDTxKTRg5+slEXS3PEmkf+R+PtcjCyp58="
             }
           },
           "ApiGatewayRestApi": {
@@ -380,7 +395,7 @@
               "UsersFuncLambdaPermissionApiGateway"
             ]
           },
-          "ApiGatewayDeployment1780212703062": {
+          "ApiGatewayDeployment1780411518527": {
             "Type": "AWS::ApiGateway::Deployment",
             "Properties": {
               "RestApiId": {
@@ -468,6 +483,25 @@
                 ]
               }
             }
+          },
+          "UsuariosTable": {
+            "Type": "AWS::DynamoDB::Table",
+            "Properties": {
+              "TableName": "UsuariosTable-dev",
+              "AttributeDefinitions": [
+                {
+                  "AttributeName": "username",
+                  "AttributeType": "S"
+                }
+              ],
+              "KeySchema": [
+                {
+                  "AttributeName": "username",
+                  "KeyType": "HASH"
+                }
+              ],
+              "BillingMode": "PAY_PER_REQUEST"
+            }
           }
         },
         "Outputs": {
@@ -482,7 +516,7 @@
           "LoginFuncLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "LoginFuncLambdaVersion3ijUPr8mMjxCW5LG7lqiowvQqWztbpchcxOCWn1E"
+              "Ref": "LoginFuncLambdaVersioneJOOrtAjTDy7GkNyLZ1WvMJCNSJmc9f9mKj86QWJ8gM"
             },
             "Export": {
               "Name": "sls-api-angel-serverless-dev-LoginFuncLambdaFunctionQualifiedArn"
@@ -491,7 +525,7 @@
           "UsersFuncLambdaFunctionQualifiedArn": {
             "Description": "Current Lambda function version",
             "Value": {
-              "Ref": "UsersFuncLambdaVersionBLmAKrIq68MVC6UOYjEGTlwjLN299s4XGKuXgCrXufk"
+              "Ref": "UsersFuncLambdaVersiongnxgDhCTL2Al0OSGYSPrEHfVURcaskBQtGLVEOyqjKk"
             },
             "Export": {
               "Name": "sls-api-angel-serverless-dev-UsersFuncLambdaFunctionQualifiedArn"
@@ -648,7 +682,7 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "LoginFuncLambdaVersion3ijUPr8mMjxCW5LG7lqiowvQqWztbpchcxOCWn1E"
+        "versionLogicalId": "LoginFuncLambdaVersioneJOOrtAjTDy7GkNyLZ1WvMJCNSJmc9f9mKj86QWJ8gM"
       },
       "usersFunc": {
         "handler": "handler.users",
@@ -684,8 +718,32 @@
         "timeout": 6,
         "runtime": "nodejs18.x",
         "vpc": {},
-        "versionLogicalId": "UsersFuncLambdaVersionBLmAKrIq68MVC6UOYjEGTlwjLN299s4XGKuXgCrXufk"
+        "versionLogicalId": "UsersFuncLambdaVersiongnxgDhCTL2Al0OSGYSPrEHfVURcaskBQtGLVEOyqjKk"
       }
+    },
+    "resources": {
+      "Resources": {
+        "UsuariosTable": {
+          "Type": "AWS::DynamoDB::Table",
+          "Properties": {
+            "TableName": "UsuariosTable-dev",
+            "AttributeDefinitions": [
+              {
+                "AttributeName": "username",
+                "AttributeType": "S"
+              }
+            ],
+            "KeySchema": [
+              {
+                "AttributeName": "username",
+                "KeyType": "HASH"
+              }
+            ],
+            "BillingMode": "PAY_PER_REQUEST"
+          }
+        }
+      },
+      "Outputs": {}
     },
     "configValidationMode": "warn",
     "serviceFilename": "serverless.yml",
@@ -699,6 +757,9 @@
       },
       "functions": {
         "$ref": "$[\"service\"][\"functions\"]"
+      },
+      "resources": {
+        "$ref": "$[\"service\"][\"resources\"]"
       }
     },
     "layers": {},
@@ -706,7 +767,7 @@
     "artifact": "/root/api-angel-serverless/.serverless/api-angel-serverless.zip"
   },
   "package": {
-    "artifactDirectoryName": "serverless/api-angel-serverless/dev/1780212705892-2026-05-31T07:31:45.892Z",
+    "artifactDirectoryName": "serverless/api-angel-serverless/dev/1780411525011-2026-06-02T14:45:25.011Z",
     "artifact": "api-angel-serverless.zip"
   }
 }
